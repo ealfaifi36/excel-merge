@@ -123,12 +123,12 @@
   <h2>أداة دمج أوراق Excel بسهولة وسرعة</h2>
   <input type="file" id="fileInput" multiple accept=".xlsx,.csv"><br>
   <label for="sheetIndex">🔢 رقم الورقة المطلوب دمجها (اختياري):</label>
-  <input type="number" id="sheetIndex" min="1" placeholder="مثلاً: 1" oninput="applyGlobalSheetIndex()"><br>
+  <input type="number" id="sheetIndex" min="1" placeholder="مثال: 1" oninput="applyGlobalSheetIndex()"><br>
   <div id="sheetSelectors"></div>
   <button onclick="mergeFiles()">✅ دمج وتحميل الملف</button>
   <button onclick="resetForm()">🔄 إعادة تعيين</button>
   <p id="status"></p>
-  <p class="note">⚠️ إذا ظهرت رسالة تحذير من Windows، يرجى التأكد أن الملف تم إنشاؤه محليًا وهو آمن تمامًا.</p>
+  <p class="note">⚠️ إذا كنت تستخدم Windows، يرجى التأكد من أنك قمت بإنشائه محلياً وليس في OneDrive.</p>
 
   <script>
     const sheetSelectors = document.getElementById('sheetSelectors');
@@ -269,6 +269,23 @@
         { key: 'c', ctrl: true },
         { key: 's', ctrl: true },
         { key: 'a', ctrl: true },
-        { key: 'x', ctrl: true }
-      ];
-      return forbidden.some(f =>
+        { key: '
+
+   }
+
+
+<script>
+  function blockKeys(e) {
+    const forbidden = [
+      { key: 'u', ctrl: true },
+      { key: 'c', ctrl: true },
+      { key: 's', ctrl: true },
+      { key: 'a', ctrl: true },
+      { key: 'x', ctrl: true }
+    ];
+    if (forbidden.some(f => e.key.toLowerCase() === f.key && e.ctrlKey)) {
+      e.preventDefault();
+      return false;
+    }
+  }
+</script>
