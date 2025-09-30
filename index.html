@@ -3,8 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <title>أداة دمج أوراق Excel بسهولة وسرعة</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="manifest" href="manifest.json">
   <script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js"></script>
   <style>
     body {
@@ -18,7 +16,7 @@
     }
 
     h2 {
-      font-size: 28px;
+      font-size: 26px;
       margin-bottom: 10px;
       color: #2c3e50;
       display: flex;
@@ -29,7 +27,7 @@
 
     h2::before {
       content: "🧩";
-      font-size: 36px;
+      font-size: 28px;
     }
 
     input[type="file"],
@@ -37,8 +35,8 @@
     button,
     select {
       margin: 10px;
-      padding: 14px 18px;
-      font-size: 18px;
+      padding: 12px 16px;
+      font-size: 16px;
       border: 1px solid #ccc;
       border-radius: 8px;
       box-shadow: 0 2px 4px rgba(0,0,0,0.1);
@@ -51,10 +49,6 @@
       background-color: #3498db;
       color: white;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
     }
 
     button:hover {
@@ -66,7 +60,6 @@
       margin-top: 20px;
       font-weight: bold;
       color: #34495e;
-      font-size: 18px;
     }
 
     #status {
@@ -76,7 +69,7 @@
     }
 
     .note {
-      font-size: 15px;
+      font-size: 14px;
       color: #7f8c8d;
       margin-top: 10px;
     }
@@ -96,25 +89,13 @@
       }
 
       h2 {
-        font-size: 24px;
+        font-size: 22px;
         flex-direction: column;
       }
 
       input, button, select {
-        font-size: 17px;
-        padding: 12px;
-      }
-
-      label {
-        font-size: 16px;
-      }
-
-      #status {
-        font-size: 16px;
-      }
-
-      .note {
-        font-size: 13px;
+        font-size: 15px;
+        padding: 10px;
       }
     }
   </style>
@@ -123,12 +104,12 @@
   <h2>أداة دمج أوراق Excel بسهولة وسرعة</h2>
   <input type="file" id="fileInput" multiple accept=".xlsx,.csv"><br>
   <label for="sheetIndex">🔢 رقم الورقة المطلوب دمجها (اختياري):</label>
-  <input type="number" id="sheetIndex" min="1" placeholder="مثال: 1" oninput="applyGlobalSheetIndex()"><br>
+  <input type="number" id="sheetIndex" min="1" placeholder="مثلاً: 1" oninput="applyGlobalSheetIndex()"><br>
   <div id="sheetSelectors"></div>
   <button onclick="mergeFiles()">✅ دمج وتحميل الملف</button>
   <button onclick="resetForm()">🔄 إعادة تعيين</button>
   <p id="status"></p>
-  <p class="note">⚠️ إذا كنت تستخدم Windows، يرجى التأكد من أنك قمت بإنشائه محلياً وليس في OneDrive.</p>
+  <p class="note">⚠️ إذا ظهرت رسالة تحذير من Windows، يرجى التأكد أن الملف تم إنشاؤه محليًا وهو آمن تمامًا.</p>
 
   <script>
     const sheetSelectors = document.getElementById('sheetSelectors');
@@ -269,23 +250,10 @@
         { key: 'c', ctrl: true },
         { key: 's', ctrl: true },
         { key: 'a', ctrl: true },
-        { key: '
-
-   }
-
-
-<script>
-  function blockKeys(e) {
-    const forbidden = [
-      { key: 'u', ctrl: true },
-      { key: 'c', ctrl: true },
-      { key: 's', ctrl: true },
-      { key: 'a', ctrl: true },
-      { key: 'x', ctrl: true }
-    ];
-    if (forbidden.some(f => e.key.toLowerCase() === f.key && e.ctrlKey)) {
-      e.preventDefault();
-      return false;
+        { key: 'x', ctrl: true }
+      ];
+      return forbidden.some(f => e.key.toLowerCase() === f.key && (f.ctrl ? e.ctrlKey : true)) ? false : true;
     }
-  }
-</script>
+  </script>
+</body>
+</html>
